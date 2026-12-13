@@ -1,0 +1,3 @@
+# The Wufoo-based contact form is gone; keep old inbound links from 404ing.
+/contact   /   302
+/contact/  /   302

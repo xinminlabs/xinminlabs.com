@@ -18,6 +18,11 @@ destination: build
 # middleman `activate :directory_indexes`.
 permalink: pretty
 
+# Cloudflare Pages checks _redirects in the build output, but Jekyll skips
+# files whose names start with an underscore, so force it through.
+include:
+  - _redirects
+
 defaults:
   - scope:
       path: ""
