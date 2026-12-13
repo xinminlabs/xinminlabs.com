@@ -1,0 +1,27 @@
+#!/usr/bin/env bash
+#
+# 构建 Middleman 站点并上传到 Cloudflare Pages（手动部署）。
+#
+# 首次使用需要先登录一次，二选一：
+#   npx wrangler login
+#   export CLOUDFLARE_API_TOKEN=...   # 另可加 CLOUDFLARE_ACCOUNT_ID（多账号时需要）
+#
+# 用法：
+#   bin/deploy              # 部署到生产分支 main
+#   CF_PAGES_BRANCH=preview bin/deploy   # 部署成预览环境
+#
+set -euo pipefail
+
+cd "$(dirname "$0")/.."
+
+# 注意：Pages 项目的生产分支是 main，而本仓库的主分支叫 master。
+# 这里不能用当前 git 分支，否则会部署成预览环境而不是生产。
+BRANCH="${CF_PAGES_BRANCH:-main}"
+
+echo "==> Building site"
+bundle exec middleman build
+
+echo "==> Uploading build/ to Cloudflare Pages (branch: $BRANCH)"
+npx --yes wrangler@4 pages deploy \
+  --branch="$BRANCH" \
+  --commit-dirty=true
