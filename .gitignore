@@ -10,6 +10,10 @@
 # Ignore the build directory
 /build
 
+# Ignore Jekyll's cache and metadata
+/.jekyll-cache
+/.jekyll-metadata
+
 # Ignore Sass' cache
 /.sass-cache
 

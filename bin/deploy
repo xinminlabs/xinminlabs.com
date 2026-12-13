@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #
-# 构建 Middleman 站点并上传到 Cloudflare Pages（手动部署）。
+# 构建 Jekyll 站点并上传到 Cloudflare Pages（手动部署）。
 #
 # 首次使用需要先登录一次，二选一：
 #   npx wrangler login
@@ -19,7 +19,7 @@ cd "$(dirname "$0")/.."
 BRANCH="${CF_PAGES_BRANCH:-main}"
 
 echo "==> Building site"
-bundle exec middleman build
+bundle exec jekyll build
 
 echo "==> Uploading build/ to Cloudflare Pages (branch: $BRANCH)"
 npx --yes wrangler@4 pages deploy \

@@ -1,0 +1,29 @@
+title: Xinmin Labs - Ruby on Rails consulting - iPhone consulting - Node.js consulting
+description: >-
+  Xinmin Labs is a cutting-edge web and mobile consulting company based in
+  Shanghai, China. We utilize the latest and greater web technologies to make
+  you happy. We are Ruby, Ruby on Rails, Object-C, Javascript and Node.js
+  experts.
+keywords: >-
+  Ruby on Rails China, Web Development China, iPhone Development China, iPad
+  Development China, Mobile Development China, Node.js China
+author: Xinmin Labs
+url: https://xinminlabs.com
+
+# The site lives in source/, the generated site goes to build/.
+source: source
+destination: build
+
+# Trailing-slash URLs (/contact/ -> contact/index.html), matching the old
+# middleman `activate :directory_indexes`.
+permalink: pretty
+
+defaults:
+  - scope:
+      path: ""
+    values:
+      layout: default
+
+exclude:
+  - Gemfile
+  - Gemfile.lock
